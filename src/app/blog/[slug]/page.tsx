@@ -15,11 +15,26 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): P
   };
 }
 
+// `code` spans and bare URLs inside a paragraph
+function inline(text: string) {
+  return text.split(/(`[^`]+`|https?:\/\/\S+)/).map((part, i) =>
+    part.startsWith("`") ? (
+      <code key={i} className="rounded bg-raised px-1.5 py-0.5 font-mono text-[0.88em] text-fg">{part.slice(1, -1)}</code>
+    ) : /^https?:\/\//.test(part) ? (
+      <a key={i} href={part} target="_blank" rel="noopener noreferrer" className="break-all underline decoration-line-strong underline-offset-4 hover:decoration-fg">
+        {part.replace(/^https?:\/\//, "")}
+      </a>
+    ) : (
+      part
+    ),
+  );
+}
+
 export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
   const post = await getPost((await params).slug);
   if (!post) notFound();
 
-  // shortcut: content is plain text with blank-line paragraphs and "## " headings; swap in a markdown renderer if posts need lists/links/code
+  // shortcut: content is plain text with blank-line paragraphs, "## " headings, `code` and bare URLs; swap in a markdown renderer if posts need lists/links/code
   const blocks = post.content.split(/\n\s*\n/).map((b) => b.trim()).filter(Boolean);
 
   return (
@@ -46,7 +61,7 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
           b.startsWith("## ") ? (
             <h2 key={i} className="pt-6 text-2xl font-medium tracking-tight text-fg">{b.slice(3)}</h2>
           ) : (
-            <p key={i}>{b}</p>
+            <p key={i}>{inline(b)}</p>
           ),
         )}
       </div>
