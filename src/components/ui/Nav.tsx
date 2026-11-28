@@ -109,6 +109,11 @@ export function Nav() {
                   </button>
                 </li>
               ))}
+              <li data-nav-item>
+                <a href="/blog" className="label link-line text-white/70 transition-colors hover:text-white">
+                  Blog
+                </a>
+              </li>
             </ul>
           </nav>
 
@@ -151,6 +156,12 @@ export function Nav() {
               </button>
             </li>
           ))}
+          <li>
+            <a href="/blog" className="display flex items-baseline gap-3 py-2 text-3xl">
+              <span className="label text-bg/50">0{SECTIONS.length + 1}</span>
+              Blog
+            </a>
+          </li>
           <li className="mt-6">
             <a href={profile.resume} target="_blank" className="label">
               Download resume
