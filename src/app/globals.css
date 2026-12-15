@@ -10,6 +10,8 @@
   --faint: #4b4b49;
   --line: rgb(240 239 235 / 0.07);
   --line-strong: rgb(240 239 235 / 0.16);
+  --accent: #1fbf74;
+  --accent-ink: #03150c;
   color-scheme: dark;
 }
 
@@ -27,6 +29,8 @@
   --faint: #a4a4a0;
   --line: rgb(12 12 12 / 0.08);
   --line-strong: rgb(12 12 12 / 0.18);
+  --accent: #0f8f52;
+  --accent-ink: #f2fff8;
   color-scheme: light;
 }
 
@@ -45,6 +49,8 @@
   --color-faint: var(--faint);
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
   --font-sans: var(--font-geist);
   --font-mono: var(--font-geist-mono);
   --font-display: var(--font-michroma);
@@ -190,4 +196,36 @@ body {
   to {
     transform: translateX(-50%);
   }
+}
+
+/* blog: content rises in on load, staggered with --d */
+@keyframes rise {
+  from {
+    transform: translateY(110%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.rise {
+  display: inline-block;
+  animation: rise 1.1s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: var(--d, 0s);
+}
+
+.fade-up {
+  animation: fade-up 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: var(--d, 0s);
 }
