@@ -34,7 +34,7 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
   const post = await getPost((await params).slug);
   if (!post) notFound();
 
-  // shortcut: content is plain text with blank-line paragraphs, "## " headings, `code` and bare URLs; swap in a markdown renderer if posts need lists/links/code
+  // shortcut: content is plain text with blank-line paragraphs, "## "/"### " headings, ``` code blocks (no blank lines inside), `code` and bare URLs; swap in a markdown renderer if posts need lists/links/code
   const blocks = post.content.split(/\n\s*\n/).map((b) => b.trim()).filter(Boolean);
 
   return (
@@ -58,7 +58,13 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
 
       <div className="mt-10 space-y-6 text-[17px] leading-[1.8] text-fg/85">
         {blocks.map((b, i) =>
-          b.startsWith("## ") ? (
+          b.startsWith("```") ? (
+            <pre key={i} className="overflow-x-auto rounded-lg border border-line bg-raised p-5 font-mono text-[14px] leading-relaxed text-fg">
+              <code>{b.replace(/^```\w*\n?|\n?```$/g, "")}</code>
+            </pre>
+          ) : b.startsWith("### ") ? (
+            <h3 key={i} className="pt-2 text-lg font-medium text-fg">{inline(b.slice(4))}</h3>
+          ) : b.startsWith("## ") ? (
             <h2 key={i} className="pt-6 text-2xl font-medium tracking-tight text-fg">{b.slice(3)}</h2>
           ) : (
             <p key={i}>{inline(b)}</p>

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { NewsletterForm } from "@/components/ui/NewsletterForm";
 
 export default function BlogLayout({ children }: LayoutProps<"/blog">) {
   return (
@@ -16,6 +17,9 @@ export default function BlogLayout({ children }: LayoutProps<"/blog">) {
         </div>
       </header>
       <main className="frame">{children}</main>
+      <div className="frame">
+        <NewsletterForm />
+      </div>
       <footer className="frame border-t border-line">
         <div className="label mx-auto flex max-w-5xl justify-between py-8 text-faint">
           <span>© {new Date().getFullYear()} Abel Bekele</span>
